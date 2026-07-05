@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>วิเคราะห์คะแนนสอบ</title>
+    </head>
+    <body>
+        <h1>ผลการวิเคราะห์คะแนนสอบ</h1>
+        <script>
+            let scores = [78, 92, 45, 67, 88, 54, 39, 81, 95, 72];
+            let sum = 0;
+            let passCount = 0;
+            let failCount = 0;
+
+            document.write("<h3>คะแนนของนักศึกษาแต่ละคน:</h3>");
+
+            for(let i = 0; i < scores.length; i++) {
+                let currentScore = scores[i];
+                sum += currentScore; 
+
+                
+                let grade;
+                if(currentScore >= 80) grade = "A";
+                else if(currentScore >= 75) grade = "B+";
+                else if(currentScore >= 70) grade = "B";
+                else if(currentScore >= 65) grade = "C+";
+                else if(currentScore >= 60) grade = "C";
+                else if(currentScore >= 55) grade = "D+";
+                else if(currentScore >= 50) grade = "D";
+                else grade = "E";
+
+                
+                if(currentScore >= 50) {
+                    passCount++;
+                } else {
+                    failCount++;
+                }
+
+                document.write("คนที่ " + (i + 1) + " ได้ " + currentScore + " คะแนน เกรด " + grade + "<br>");
+            }
+
+            
+            let average = sum / scores.length;
+
+            document.write("<hr>");
+            document.write("<b>คะแนนรวมทั้งหมด:</b> " + sum + "<br>");
+            document.write("<b>คะแนนเฉลี่ย:</b> " + average + "<br>");
+            document.write("<b>จำนวนคนที่สอบผ่าน:</b> " + passCount + " คน<br>");
+            document.write("<b>จำนวนคนที่สอบไม่ผ่าน:</b> " + failCount + " คน");
+        </script>
+    </body>
+</html>
